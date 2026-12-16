@@ -1,68 +1,107 @@
-# CodeIgniter 4 Application Starter
+# Dimsy AI Agent — Sistem Manajemen & Asisten Bisnis Cerdas (Dapoyumya)
 
-## What is CodeIgniter?
+**Dimsy AI Agent** adalah platform dashboard analitik bisnis dan asisten virtual berbasis _Multi-Agent AI_ yang dirancang untuk membantu operasional usaha kuliner **Dapoyumya**. Sistem ini menggabungkan web dashboard berbasis **CodeIgniter 4** dengan backend **Python (FastAPI)** yang mengorkestrasi 7 agen AI spesialis untuk analisis penjualan, stok gudang, _food waste_, resep/HPP, katalog produk, optimasi promo, dan sentimen pelanggan.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+---
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## Fitur & Arsitektur Multi-Agent
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+Backend AI (`ai_backend/`) menggunakan orkestrator (`graph_orchestrator.py`) untuk mengarahkan pertanyaan pengguna ke agen spesialis yang relevan, dilengkapi dukungan LLM (**Groq**, **Gemini**, atau **OpenRouter**) serta _fast fallback_ otomatis ke algoritma lokal apabila koneksi API tidak tersedia:
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+1. **Sales Agent (`agent_sales`)** — Analisis tren penjualan dan prediksi menggunakan _Artificial Neural Network (ANN)_ serta penelusuran _Breadth-First Search (BFS)_.
+2. **Inventory Agent (`agent_inventory`)** — Pemantauan stok gudang, alokasi stok, dan analisis dampak rantai pasok (_DFS_).
+3. **Food Waste Agent (`agent_foodwaste`)** — Analisis risiko bahan kedaluwarsa dan limbah makanan menggunakan _Fuzzy Logic_.
+4. **Marketing Agent (`agent_marketing`)** — Rekomendasi strategi promosi dan optimasi kampanye menggunakan _Genetic Algorithm_.
+5. **Product Agent (`agent_product`)** — Eksplorasi katalog dan rekomendasi produk berbasis _Expert System_ & _DFS_.
+6. **Recipe & HPP Agent (`agent_recipe`)** — Perhitungan komposisi bahan baku dan Harga Pokok Penjualan (HPP) berbasis _Knowledge Base_.
+7. **Sentiment Agent (`agent_sentiment`)** — Analisis ulasan dan kepuasan pelanggan menggunakan _TF-IDF_ dan _Naive Bayes_.
 
-## Installation & updates
+---
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+## Struktur Proyek
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+```text
+dimsy/
+├── ai_backend/                        # Backend Python & Multi-Agent AI
+│   ├── agents/                        # 7 modul agen spesialis & algoritma inti
+│   ├── data/                          # Dataset mentah (Excel & CSV)
+│   ├── config_api.example.py          # Template konfigurasi API Key LLM
+│   ├── migrasi_semua_excel.example.py # Template skrip migrasi Excel ke MySQL
+│   ├── data_loader.py                 # Penghubung data database & agen
+│   ├── graph_orchestrator.py          # Orkestrator routing antar-agen
+│   ├── main.py                        # Entry point server API (FastAPI/Uvicorn)
+│   └── prompts.py                     # System prompt untuk setiap agen
+├── app/                               # Aplikasi Web CodeIgniter 4 (Controllers, Models, Views)
+├── public/                            # Aset frontend (AdminLTE, CSS, JS, Gambar)
+├── dimsy.sql                          # File database MySQL lengkap (16 tabel)
+├── env                                # Template konfigurasi environment CodeIgniter
+└── composer.json                      # Dependensi PHP
+```
 
-## Setup
+---
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+## Panduan Instalasi & Menjalankan Proyek
 
-## Important Change with index.php
+### 1. Prasyarat
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+- **XAMPP** (PHP >= 8.1 dan MySQL / MariaDB)
+- **Composer** (untuk dependensi PHP CodeIgniter 4)
+- **Python >= 3.10**
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+### 2. Setup Database (`dimsy.sql`)
 
-**Please** read the user guide for a better explanation of how CI4 works!
+1. Jalankan modul **Apache** dan **MySQL** di XAMPP Control Panel.
+2. Buka `http://localhost/phpmyadmin`, buat database baru bernama **`dimsy`**.
+3. Pilih database `dimsy` → masuk ke tab **Import** → pilih file **`dimsy.sql`** dari folder utama proyek → klik **Import**.
 
-## Repository Management
+### 3. Setup Web Frontend (CodeIgniter 4)
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+1. Salin file `env` menjadi `.env` di folder utama proyek:
+   ```bash
+   cp env .env
+   ```
+2. Buka `.env`, lalu sesuaikan pengaturan _base URL_ dan koneksi database:
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+   ```ini
+   CI_ENVIRONMENT = development
+   app.baseURL = 'http://localhost:8080/'
 
-## Server Requirements
+   database.default.hostname = 127.0.0.1
+   database.default.database = dimsy
+   database.default.username = root
+   database.default.password =
+   database.default.DBDriver = MySQLi
+   ```
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+3. Instal dependensi PHP (jika folder `vendor/` belum ada):
+   ```bash
+   composer install
+   ```
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+### 4. Setup AI Backend (Python)
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+1. Masuk ke folder `ai_backend` dan salin file template konfigurasi API:
+   ```bash
+   cd ai_backend
+   cp config_api.example.py config_api.py
+   ```
+2. Buka `ai_backend/config_api.py`, lalu isi minimal salah satu _API Key_ (`GROQ_API_KEY`, `GEMINI_API_KEY`, atau `OPENROUTER_API_KEY`) sesuai `LLM_PROVIDER` yang dipilih.
+3. Instal pustaka Python yang diperlukan:
+   ```bash
+   pip install fastapi uvicorn pymysql pandas openpyxl sqlalchemy numpy scikit-learn
+   ```
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+### 5. Menjalankan Aplikasi
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+Buka **dua terminal** secara bersamaan:
+
+- **Terminal 1 — Jalankan Backend AI (Python):**
+  ```bash
+  cd ai_backend
+  uvicorn main:app --reload --port 8000
+  ```
+- **Terminal 2 — Jalankan Web Dashboard (CodeIgniter):**
+  ```bash
+  php spark serve
+  ```
+- Akses aplikasi melalui browser di **`http://localhost:8080`**.
