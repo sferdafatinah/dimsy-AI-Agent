@@ -105,3 +105,20 @@ Buka **dua terminal** secara bersamaan:
   php spark serve
   ```
 - Akses aplikasi melalui browser di **`http://localhost:8080`**.
+
+
+---
+
+## Tim Pengembang (Kelompok 6 — Rafelio)
+
+Proyek kolaborasi Semester 5 **Program Studi Sistem Informasi, Universitas Internasional Batam (2026)** untuk mata kuliah *Kecerdasan Buatan*, *Lab. Kecerdasan Buatan*, *Visualisasi Data Bisnis*, dan *Lab. Visualisasi Data Bisnis*.
+
+| No | NPM | Nama | Peran & Kontribusi Utama |
+| :-: | :-: | :--- | :--- |
+| 1 | 2431182 | **Siti Ferda Fatinah Sessu** *(Ketua)* | Pengembangan penuh **Agent Product** (`DFS` + `Expert System`), perancangan & perombakan antarmuka web (CodeIgniter 4), integrasi backend multi-agent (`FastAPI`, `LangGraph`, `data_loader.py`, migrasi Excel ke MySQL), penyempurnaan *prompting* global & *guardrails*, serta *finishing* keseluruhan dataset UMKM. |
+| 2 | 2431016 | **Eiric Ritandy** | Rekap data penjualan, pengeluaran operasional, dan daftar awal bahan baku; pengembangan modul **[Isi Nama Agent]**. |
+| 3 | 2431073 | **Raja Nabila Putri** | Pengembangan **Agent Sentiment** (`TF-IDF` + `Naive Bayes`), dokumentasi wawancara, rekap penjualan awal, dan penyusunan dataset ulasan pelanggan. |
+| 4 | 2431086 | **Richie Heart Wisely** | Pengembangan **Agent Recipe** (`Expert System`), pengambilan data lapangan UMKM, serta perumusan konsep antarmuka. |
+| 5 | 2431107 | **Muhammad Rafi Ashodiq** | Wawancara pemilik UMKM, penyusunan draf awal HPP, perumusan konsep antarmuka, dan pengembangan modul **[Isi Nama Agent]**. |
+| 6 | 2431120 | **Lionel Messi Yeheskiel P.** | Penyusunan ringkasan omzet & informasi profil usaha, serta pengembangan modul **[Isi Nama Agent]**. |
+| 7 | 2431203 | **Detra Prima Hendri** | Pengambilan data lapangan & dokumentasi wawancara UMKM, perumusan konsep antarmuka, serta pengembangan modul **[Isi Nama Agent]**. |
