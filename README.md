@@ -6,6 +6,34 @@
 
 ## Fitur & Arsitektur Multi-Agent
 
+```mermaid
+flowchart LR
+    U["Pengguna (Browser)"] --> CI["Web Dashboard (CodeIgniter 4)"]
+    CI <--> DB[("MySQL Database (dimsy.sql - 16 Tabel)")]
+    CI <--> API["AI Backend API (FastAPI - Python)"]
+    API <--> DB
+    API --> ORC["Orchestrator (LangGraph)"]
+    ORC <--> LLM["LLM Provider (Groq / Gemini / OpenRouter)"]
+
+    subgraph Agents["7 Specialist AI Agents"]
+        A1["Sales Agent (ANN + BFS)"]
+        A2["Inventory Agent (DFS)"]
+        A3["Food Waste Agent (Fuzzy Logic)"]
+        A4["Marketing Agent (Genetic Algorithm)"]
+        A5["Product Agent (Expert System + DFS)"]
+        A6["Recipe & HPP Agent (Knowledge Base)"]
+        A7["Sentiment Agent (TF-IDF + Naive Bayes)"]
+    end
+
+    ORC --> A1
+    ORC --> A2
+    ORC --> A3
+    ORC --> A4
+    ORC --> A5
+    ORC --> A6
+    ORC --> A7
+```
+
 Backend AI (`ai_backend/`) menggunakan orkestrator (`graph_orchestrator.py`) untuk mengarahkan pertanyaan pengguna ke agen spesialis yang relevan, dilengkapi dukungan LLM (**Groq**, **Gemini**, atau **OpenRouter**) serta _fast fallback_ otomatis ke algoritma lokal apabila koneksi API tidak tersedia:
 
 1. **Sales Agent (`agent_sales`)** — Analisis tren penjualan dan prediksi menggunakan _Artificial Neural Network (ANN)_ serta penelusuran _Breadth-First Search (BFS)_.
